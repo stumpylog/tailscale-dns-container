@@ -25,7 +25,7 @@ jobs:
         with:
           dockerfile: Dockerfile
       - name: Validate the changelog
-        uses: release-flow/keep-a-changelog-action@74931dec7ecdbfc8e38ac9ae7e8dd84c08db2f32 # v3.0.0
+        uses: release-flow/keep-a-changelog-action@26bdceef66116579a12f19fdb749a3a83be431fb # v3.2.0
         with:
           command: query
           version: latest-or-unreleased
@@ -119,7 +119,7 @@ jobs:
           output: "trivy-results.sarif"
           exit-code: "0"
       - name: Upload Trivy results to GitHub Security
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: "trivy-results.sarif"
   release:
@@ -138,7 +138,7 @@ jobs:
           persist-credentials: false
       - name: Get latest release info
         id: query-release-info
-        uses: release-flow/keep-a-changelog-action@74931dec7ecdbfc8e38ac9ae7e8dd84c08db2f32 # v3.0.0
+        uses: release-flow/keep-a-changelog-action@26bdceef66116579a12f19fdb749a3a83be431fb # v3.2.0
         with:
           command: query
           version: ${{ github.ref_name }}
